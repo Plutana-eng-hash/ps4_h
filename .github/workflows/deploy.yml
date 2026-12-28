@@ -50,7 +50,9 @@ jobs:
           test -s _site/1405/rpc_worker.js
           test -s _site/1405/goldhen.bin
           test "$(stat -c '%s' _site/1405/goldhen.bin)" = "326808"
-          echo "Fetched GoldHEN binary SHA-256:"
+          GOLDHEN_BLOB="$(git -C _upstream hash-object host/1405/goldhen.bin)"
+          test "$GOLDHEN_BLOB" = "d8eb2335d60cdf3aabfad89c27c0ce0a207daef2"
+          echo "GoldHEN binary matches pinned upstream Git blob: $GOLDHEN_BLOB"
           sha256sum _site/1405/goldhen.bin
 
           SHORT_SHA="${GITHUB_SHA::12}"
