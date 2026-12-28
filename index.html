@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080a0d">
+<meta http-equiv="Cache-Control" content="no-store">
+<link rel="manifest" href="./cache.manifest">
+<title>PS4 14.05 Host</title>
+<style>
+:root{color-scheme:dark;background:#080a0d;color:#edf1f7;font:16px Arial,Helvetica,sans-serif}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#080a0d}
+main{width:min(720px,100%);margin:0 auto;padding:28px 20px 40px}
+header{padding:14px 0 24px;border-bottom:1px solid #252a33}
+.mark{font-size:12px;letter-spacing:3px;color:#9aa5b5;text-transform:uppercase}
+h1{font-size:30px;line-height:1.1;margin:12px 0 8px}p{color:#aeb8c7;line-height:1.5}
+.panel{margin-top:20px;padding:18px;border:1px solid #29313c;border-radius:12px;background:#10151c}
+.status{font-size:14px;padding:12px;border-radius:8px;background:#171e27;color:#c7d2e1}
+.status.good{border:1px solid #286448;color:#b5f0cf}.status.warn{border:1px solid #79552a;color:#ffd69b}
+button,.button{display:block;width:100%;margin-top:12px;padding:16px 14px;border:1px solid #536173;border-radius:8px;background:#e8edf4;color:#111820;font-weight:bold;font-size:16px;text-align:center;text-decoration:none}
+button.secondary,.button.secondary{background:#171e27;color:#e5ebf3;border-color:#354253}
+small{color:#8995a5;line-height:1.5;display:block;margin-top:12px}
+footer{margin-top:24px;border-top:1px solid #252a33;padding-top:16px;font-size:12px;color:#7f8b9b}
+a{color:#c9d8ed}
+</style>
+</head>
+<body>
+<main>
+<header><div class="mark">PS4 homebrew • community host launcher</div><h1>Firmware 14.05</h1><p>Lightweight entry page for a base PlayStation 4. Confirm your firmware before continuing.</p></header>
+<section class="panel">
+<h2>Console check</h2>
+<div id="firmware" class="status">Checking browser…</div>
+<small id="detail">This page does not attempt to exploit a console or change system software.</small>
+</section>
+<section class="panel">
+<h2>14.05 exploit host</h2>
+<p>The current public 14.05 chain is maintained by the community. Open the maintained host directly; this page intentionally does not bundle modified or unverified kernel-exploit code.</p>
+<a class="button" href="https://mansoor0x.github.io/exlpo/">Open Mansoor 14.05 host</a>
+<a class="button secondary" href="https://x-f1reball-x.github.io/ps4-jb/">Open multi-firmware host (14.05 GoldHEN path)</a>
+<small>New 14.05 exploit builds can be unstable. A kernel panic or restart may occur; do not repeatedly force power-off while storage activity is in progress. Use only on a console you own or are authorized to modify.</small>
+</section>
+<section class="panel">
+<h2>GoldHEN and utilities</h2>
+<p>The referenced 14.05 host documents GoldHEN v2.4b19.3 for its 14.05 path. FTP and BinLoader are provided by GoldHEN after it loads; they are not separate features this static page can start on its own.</p>
+<a class="button secondary" href="https://github.com/GoldHEN/GoldHEN/releases">GoldHEN official releases and notes</a>
+</section>
+<footer>PS4 14.05 Host • Static GitHub Pages site • No external fonts, images, or runtime libraries</footer>
+</main>
+<script>
+(function(){
+ var box=document.getElementById('firmware'),detail=document.getElementById('detail');
+ var ua=navigator.userAgent||'';
+ var m=ua.match(/PlayStation 4[\s;]*([0-9]+\.[0-9]+(?:\.[0-9]+)?)/i);
+ if(!/PlayStation 4/i.test(ua)){box.className='status warn';box.textContent='Not detected as a PS4 browser';detail.textContent='Detected user agent: '+(ua||'unavailable');return;}
+ if(!m){box.className='status warn';box.textContent='PS4 detected — firmware could not be read';detail.textContent='Open Settings → System → System Information on the console and verify 14.05 manually.';return;}
+ var version=m[1];
+ if(version==='14.05'){box.className='status good';box.textContent='PS4 detected • Firmware '+version+' • Target match';detail.textContent='This page is intended for base PS4 firmware 14.05.';}
+ else{box.className='status warn';box.textContent='Firmware mismatch • Detected '+version;detail.textContent='Do not run a firmware-specific exploit unless its documentation explicitly supports this exact firmware.';}
+})();
+</script>
+</body>
+</html>
