@@ -5,7 +5,7 @@ GitHub Pages deployment for a base PS4 on firmware 14.05. The actual exploit hos
 ## 14.05 backend
 
 Upstream: [X-F1REBALL-X/ps4-jb](https://github.com/X-F1REBALL-X/ps4-jb)  
-Pinned upstream commit: `e915ba6cf3de1d0d8a9713b8817471a61e7a8512`  
+Pinned upstream commit: `052dbfe4337890767dda57854c380eb701e07940`  
 Firmware host directory: `host/1405/`  
 Published path: `/1405/`
 
