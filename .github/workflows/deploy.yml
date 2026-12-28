@@ -1,0 +1,52 @@
+name: Deploy PS4 host to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Prepare site and version offline manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p _site
+          cp index.html cache.manifest .nojekyll _site/
+          SHORT_SHA="${GITHUB_SHA::12}"
+          BUILD_UTC="$(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+          sed -i "s/__COMMIT__/${SHORT_SHA}/g; s/__BUILD_TIME__/${BUILD_UTC}/g" _site/cache.manifest
+          echo "Pages artifact prepared for ${SHORT_SHA} at ${BUILD_UTC}"
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
