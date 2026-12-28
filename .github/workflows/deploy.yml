@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -41,19 +41,31 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p _site/1405 _site/THIRD_PARTY_NOTICES
-          cp index.html cache.manifest .nojekyll _site/
-          cp -a _upstream/host/1405/. _site/1405/
-          cp _upstream/LICENSE _site/THIRD_PARTY_NOTICES/PS4-JB-LICENSE
-          cp _upstream/README.md _site/THIRD_PARTY_NOTICES/PS4-JB-README.md
+          mkdir -p host/1405 THIRD_PARTY_NOTICES
+          cp -a _upstream/host/1405/. host/1405/
+          cp _upstream/LICENSE THIRD_PARTY_NOTICES/PS4-JB-LICENSE
+          cp _upstream/README.md THIRD_PARTY_NOTICES/PS4-JB-README.md
 
-          test -s _site/1405/index.html
-          test -s _site/1405/rpc_worker.js
-          test -s _site/1405/goldhen.bin
-          test "$(stat -c '%s' _site/1405/goldhen.bin)" = "326808"
+          test -s host/1405/index.html
+          test -s host/1405/rpc_worker.js
+          test -s host/1405/goldhen.bin
+          test "$(stat -c '%s' host/1405/goldhen.bin)" = "326808"
           GOLDHEN_BLOB="$(git -C _upstream hash-object host/1405/goldhen.bin)"
           test "$GOLDHEN_BLOB" = "d8eb2335d60cdf3aabfad89c27c0ce0a207daef2"
           echo "GoldHEN binary matches pinned upstream Git blob: $GOLDHEN_BLOB"
-          sha256sum _site/1405/goldhen.bin
+          sha256sum host/1405/goldhen.bin
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add host/1405 THIRD_PARTY_NOTICES
+          if ! git diff --cached --quiet; then
+            git commit -m "Vendor upstream PS4 14.05 host and GoldHEN payload"
+            git push origin HEAD:main
+          fi
+
+          cp index.html cache.manifest .nojekyll _site/
+          cp -a host/1405/. _site/1405/
+          cp -a THIRD_PARTY_NOTICES _site/
 
           SHORT_SHA="${GITHUB_SHA::12}"
           BUILD_UTC="$(date -u +'%Y-%m-%dT%H:%M:%SZ')"
