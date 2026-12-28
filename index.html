@@ -8,52 +8,58 @@
 <style>
 :root{color-scheme:dark;background:#080a0d;color:#edf1f7;font:16px Arial,Helvetica,sans-serif}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:#080a0d}
-main{width:min(720px,100%);margin:0 auto;padding:28px 20px 40px}
+main{width:min(680px,100%);margin:0 auto;padding:28px 20px 40px}
 header{padding:14px 0 24px;border-bottom:1px solid #252a33}
 .mark{font-size:12px;letter-spacing:3px;color:#9aa5b5;text-transform:uppercase}
 h1{font-size:30px;line-height:1.1;margin:12px 0 8px}p{color:#aeb8c7;line-height:1.5}
 .panel{margin-top:20px;padding:18px;border:1px solid #29313c;border-radius:12px;background:#10151c}
 .status{font-size:14px;padding:12px;border-radius:8px;background:#171e27;color:#c7d2e1}
 .status.good{border:1px solid #286448;color:#b5f0cf}.status.warn{border:1px solid #79552a;color:#ffd69b}
-button,.button{display:block;width:100%;margin-top:12px;padding:16px 14px;border:1px solid #536173;border-radius:8px;background:#e8edf4;color:#111820;font-weight:bold;font-size:16px;text-align:center;text-decoration:none}
-button.secondary,.button.secondary{background:#171e27;color:#e5ebf3;border-color:#354253}
+.button{display:block;width:100%;margin-top:12px;padding:16px 14px;border:1px solid #536173;border-radius:8px;background:#e8edf4;color:#111820;font-weight:bold;font-size:16px;text-align:center;text-decoration:none}
+.button.secondary{background:#171e27;color:#e5ebf3;border-color:#354253}
 small{color:#8995a5;line-height:1.5;display:block;margin-top:12px}
 footer{margin-top:24px;border-top:1px solid #252a33;padding-top:16px;font-size:12px;color:#7f8b9b}
-a{color:#c9d8ed}
 </style>
 </head>
 <body>
 <main>
-<header><div class="mark">PS4 homebrew • community host launcher</div><h1>Firmware 14.05</h1><p>Lightweight entry page for a base PlayStation 4. Confirm your firmware before continuing.</p></header>
+<header><div class="mark">ps4 homebrew • community host</div><h1>PS4 14.05</h1><p>Base PS4 browser host with the firmware-specific exploit files and GoldHEN payload fetched from the upstream project during deployment.</p></header>
 <section class="panel">
 <h2>Console check</h2>
 <div id="firmware" class="status">Checking browser…</div>
-<small id="detail">This page does not attempt to exploit a console or change system software.</small>
+<small id="detail">The host will only auto-open for a detected PS4 browser reporting firmware 14.05. Verify your firmware in Settings → System → System Information.</small>
 </section>
 <section class="panel">
-<h2>14.05 exploit host</h2>
-<p><strong>Compatibility warning:</strong> the official GoldHEN repository currently lists support through firmware 11.00, not 14.05. A WebKit/kernel exploit existing for 14.05 does not by itself mean GoldHEN supports that firmware.</p>
-<a class="button" href="https://github.com/GoldHEN/GoldHEN">Official GoldHEN project</a>
-<a class="button secondary" href="https://github.com/GoldHEN/GoldHEN/releases">Official GoldHEN releases</a>
-<small>This page does not execute a 14.05 kernel exploit or load an unverified payload. Do not try a GoldHEN binary built for another firmware. Wait for an explicit 14.05-compatible GoldHEN release and a host whose maintainers document that exact pairing.</small>
+<h2>14.05 jailbreak host</h2>
+<p>For a detected 14.05 PS4, the Start button in the upstream host runs the documented chain and loads its bundled GoldHEN payload. This is an early community release; retries, browser crashes, or a console restart may occur.</p>
+<a class="button" href="./1405/">Open 14.05 exploit host</a>
+<small>Use only on a console you own. Do not use this path on another firmware. The exploit must be run again after a full reboot.</small>
 </section>
 <section class="panel">
-<h2>GoldHEN and utilities</h2>
-<p>GoldHEN provides Homebrew Enabler features including FTP (port 2121) and BinLoader (port 9090) once a compatible GoldHEN payload is running. The official README warns that BinLoader is experimental.</p>
-<a class="button secondary" href="https://github.com/GoldHEN/GoldHEN">Read official GoldHEN documentation</a>
+<h2>Upstream and payload details</h2>
+<p>Exploit host and 14.05 GoldHEN binary are fetched unchanged from X-F1REBALL-X/ps4-jb at a pinned commit during every Pages build. The build checks that the payload exists and has the expected byte length.</p>
+<a class="button secondary" href="https://github.com/X-F1REBALL-X/ps4-jb">Upstream 14.05 host source</a>
+<a class="button secondary" href="https://github.com/GoldHEN/GoldHEN">Official GoldHEN project</a>
 </section>
-<footer>PS4 14.05 Host • Static GitHub Pages site • No external fonts, images, or runtime libraries</footer>
+<footer>ps4_h • GitHub Pages • Upstream notices: THIRD_PARTY_NOTICES</footer>
 </main>
 <script>
 (function(){
  var box=document.getElementById('firmware'),detail=document.getElementById('detail');
  var ua=navigator.userAgent||'';
- var m=ua.match(/PlayStation 4[\s;]*([0-9]+\.[0-9]+(?:\.[0-9]+)?)/i);
- if(!/PlayStation 4/i.test(ua)){box.className='status warn';box.textContent='Not detected as a PS4 browser';detail.textContent='Detected user agent: '+(ua||'unavailable');return;}
- if(!m){box.className='status warn';box.textContent='PS4 detected — firmware could not be read';detail.textContent='Open Settings → System → System Information on the console and verify 14.05 manually.';return;}
+ var isPS4=/PlayStation 4/i.test(ua);
+ var m=ua.match(/PlayStation 4[\\s;]*([0-9]+\\.[0-9]+(?:\\.[0-9]+)?)/i);
+ if(!isPS4){box.className='status warn';box.textContent='Not detected as a PS4 browser';detail.textContent='Open this page on the console browser after confirming the system firmware.';return;}
+ if(!m){box.className='status warn';box.textContent='PS4 detected • firmware not readable';detail.textContent='Verify 14.05 manually in Settings → System → System Information before proceeding.';return;}
  var version=m[1];
- if(version==='14.05'){box.className='status good';box.textContent='PS4 detected • Firmware '+version+' • Target match';detail.textContent='This page is intended for base PS4 firmware 14.05.';}
- else{box.className='status warn';box.textContent='Firmware mismatch • Detected '+version;detail.textContent='Do not run a firmware-specific exploit unless its documentation explicitly supports this exact firmware.';}
+ if(version==='14.05'){
+   box.className='status good';box.textContent='PS4 detected • Firmware 14.05';
+   detail.textContent='Opening the firmware-specific host…';
+   window.location.replace('./1405/');
+ }else{
+   box.className='status warn';box.textContent='Firmware mismatch • Detected '+version;
+   detail.textContent='The bundled exploit is only intended for 14.05. Do not launch it on this firmware.';
+ }
 })();
 </script>
 </body>
