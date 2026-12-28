@@ -1,0 +1,10 @@
+CACHE MANIFEST
+# BUILD_ID=__COMMIT__
+# BUILD_UTC=__BUILD_TIME__
+
+CACHE:
+./
+./index.html
+
+NETWORK:
+*
