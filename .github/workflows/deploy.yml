@@ -25,7 +25,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: X-F1REBALL-X/ps4-jb
-          ref: e915ba6cf3de1d0d8a9713b8817471a61e7a8512
+          ref: 052dbfe4337890767dda57854c380eb701e07940
           path: _upstream
           sparse-checkout: |
             host/1405
@@ -71,7 +71,7 @@ jobs:
           BUILD_UTC="$(date -u +'%Y-%m-%dT%H:%M:%SZ')"
           sed -i "s/__COMMIT__/${SHORT_SHA}/g; s/__BUILD_TIME__/${BUILD_UTC}/g" _site/cache.manifest
           sed -i "2i# ps4_h-build=${SHORT_SHA} ${BUILD_UTC}" _site/1405/cache.appcache
-          echo "Assembled 14.05 host from X-F1REBALL-X/ps4-jb @ e915ba6cf3de1d0d8a9713b8817471a61e7a8512"
+          echo "Assembled 14.05 host from X-F1REBALL-X/ps4-jb @ 052dbfe4337890767dda57854c380eb701e07940"
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
